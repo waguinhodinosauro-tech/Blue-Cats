@@ -1,0 +1,908 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9fc4e5">
+<title>Blue Cats ♡</title>
+
+<!-- FONTES -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One&family=Marck+Script&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #78b5e5;
+    --blue-dark: #427eae;
+    --green: #82ad94;
+    --green-hover: #70ad9b;
+    --text: #416b91;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+    font-family: 'Klee One', cursive;
+    background: linear-gradient(135deg, #9fc4e5, #b9d5eb, #8fb8dc);
+    background-attachment: fixed;
+    color: var(--text);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* FUNDO DECORADO */
+
+.background-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.38);
+    font-family: Arial, sans-serif;
+    animation: floatHeart linear infinite;
+    user-select: none;
+}
+
+.heart:nth-child(1) {
+    left: 8%;
+    top: 15%;
+    font-size: 24px;
+    animation-duration: 13s;
+}
+
+.heart:nth-child(2) {
+    left: 82%;
+    top: 12%;
+    font-size: 18px;
+    animation-duration: 16s;
+    animation-delay: -5s;
+}
+
+.heart:nth-child(3) {
+    left: 17%;
+    top: 75%;
+    font-size: 17px;
+    animation-duration: 18s;
+    animation-delay: -8s;
+}
+
+.heart:nth-child(4) {
+    left: 90%;
+    top: 72%;
+    font-size: 27px;
+    animation-duration: 15s;
+    animation-delay: -3s;
+}
+
+.heart:nth-child(5) {
+    left: 50%;
+    top: 5%;
+    font-size: 15px;
+    animation-duration: 20s;
+    animation-delay: -10s;
+}
+
+@keyframes floatHeart {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+        opacity: 0.25;
+    }
+    50% {
+        transform: translateY(-22px) rotate(8deg);
+        opacity: 0.65;
+    }
+}
+
+/* CARTÃO PRINCIPAL */
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    min-height: 480px;
+    padding: 38px 28px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.94),
+        rgba(242,249,255,0.91)
+    );
+    border: 1px solid rgba(255,255,255,0.75);
+    border-radius: 28px;
+    box-shadow:
+        0 12px 35px rgba(55,100,140,0.17),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.container::before {
+    content: "♡";
+    position: absolute;
+    top: 12px;
+    right: 19px;
+    color: rgba(120,181,229,0.18);
+    font-size: 32px;
+    pointer-events: none;
+}
+
+/* PÁGINAS E TRANSIÇÕES */
+
+.page {
+    display: none;
+    position: relative;
+    padding-bottom: 25px;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.4s ease both;
+}
+
+.page.leaving {
+    display: block;
+    animation: fadeOut 0.25s ease both;
+    pointer-events: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+/* TEXTOS */
+
+h1 {
+    font-family: 'Marck Script', cursive;
+    color: var(--blue-dark);
+    font-size: 34px;
+    line-height: 1.25;
+    font-weight: normal;
+    margin: 8px 0 20px;
+}
+
+p {
+    font-family: 'Klee One', cursive;
+    line-height: 1.8;
+    font-size: 17px;
+    margin: 14px 0;
+}
+
+.cat {
+    font-size: 48px;
+    margin-bottom: 15px;
+    display: inline-block;
+    animation: catFloat 3s ease-in-out infinite;
+}
+
+@keyframes catFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* BOTÕES */
+
+button {
+    border: none;
+    background: var(--blue);
+    color: white;
+    padding: 13px 26px;
+    min-height: 44px;
+    border-radius: 22px;
+    font-family: 'Klee One', cursive;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 18px;
+    box-shadow: 0 4px 10px rgba(70,130,180,0.13);
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    background: var(--green-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(70,130,120,0.2);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 4px;
+}
+
+.decoration {
+    color: var(--green);
+    margin-top: 25px;
+    font-size: 16px;
+    font-family: 'Klee One', cursive;
+}
+
+.arrow {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+/* GATINHO SECRETO */
+
+.cat-secret-trigger {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.cat-secret-trigger:hover {
+    background: transparent;
+    transform: scale(1.12) rotate(-5deg);
+}
+
+/* PATINHA PISCANDO DA PÁGINA 4 */
+
+.paw-trigger {
+    background: transparent;
+    box-shadow: none;
+    color: var(--green);
+    padding: 0;
+    font-size: 38px;
+    margin-bottom: 15px;
+    animation: pawBlink 1.5s ease-in-out infinite;
+}
+
+.paw-trigger:hover {
+    background: transparent;
+    transform: scale(1.15);
+}
+
+@keyframes pawBlink {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.45;
+        transform: scale(1.1);
+    }
+}
+
+/* PATINHAS ESCONDIDAS */
+
+.hidden-paw {
+    position: absolute;
+    z-index: 5;
+    background: transparent;
+    color: var(--green);
+    padding: 3px;
+    margin: 0;
+    box-shadow: none;
+    line-height: 1;
+    min-height: 0;
+}
+
+.hidden-paw:hover {
+    background: transparent;
+}
+
+.paw-one {
+    right: 8px;
+    bottom: 5px;
+    font-size: 27px;
+    opacity: 0.65;
+}
+
+.paw-two {
+    left: 2px;
+    bottom: 8px;
+    font-size: 21px;
+    opacity: 0.18;
+}
+
+.paw-three {
+    right: 3px;
+    top: 48%;
+    font-size: 19px;
+    opacity: 0.13;
+}
+
+.hidden-paw.found {
+    display: none;
+}
+
+/* MENSAGEM DA PRIMEIRA PATINHA */
+
+.paw-message {
+    display: none;
+    color: var(--green-hover);
+    font-size: 14px;
+    font-weight: bold;
+    margin: 15px 0 5px;
+    animation: fadeIn 0.4s ease;
+}
+
+.paw-message.show {
+    display: block;
+}
+
+/* CORAÇÃO SECRETO */
+
+.secret-heart {
+    font-family: Arial, sans-serif;
+    font-size: 120px;
+    margin: 35px 0;
+    background: linear-gradient(90deg, var(--blue) 50%, var(--green) 50%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+/* DATA SECRETA */
+
+.secret-date {
+    color: var(--blue-dark);
+    font-family: 'Marck Script', cursive;
+    font-size: 30px;
+    font-weight: normal;
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+.secret-date span {
+    display: block;
+    color: var(--green);
+    font-family: 'Klee One', cursive;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+/* PATINHA FINAL */
+
+.final-paw-trigger {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    width: 58px;
+    height: 58px;
+    min-height: 58px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 30px;
+    box-shadow: 0 4px 15px rgba(50,90,70,0.25);
+    animation: pawAppear 0.5s ease, pawBlink 1.5s infinite;
+}
+
+.final-paw-trigger.show {
+    display: block;
+}
+
+@keyframes pawAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* FOTO FINAL */
+
+.photo-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin: 25px auto;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 7px 20px rgba(40,70,100,0.2);
+    background: linear-gradient(135deg, #9fc4e5, #82ad94);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    font-size: 18px;
+    padding: 20px;
+}
+
+.photo-fallback span {
+    font-size: 50px;
+}
+
+.photo-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(15,20,35,0.38);
+    pointer-events: none;
+}
+
+.photo-overlay h1 {
+    color: white;
+    font-size: 46px;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.photo-overlay span {
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 27px;
+    margin-top: 8px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px 12px;
+        align-items: center;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 480px;
+        min-height: 0;
+        padding: 32px 21px;
+        border-radius: 24px;
+    }
+
+    h1 {
+        font-size: 31px;
+        margin-bottom: 17px;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .cat {
+        font-size: 43px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 12px 23px;
+    }
+
+    .secret-heart {
+        font-size: 105px;
+    }
+
+    .photo-overlay h1 {
+        font-size: 40px;
+    }
+}
+
+/* TELAS MUITO PEQUENAS */
+
+@media (max-width: 360px) {
+    .container {
+        padding: 27px 17px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+}
+
+/* ACESSIBILIDADE: REDUZIR ANIMAÇÕES */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CORAÇÕES DO FUNDO -->
+<div class="background-hearts" aria-hidden="true">
+    <span class="heart">♡</span>
+    <span class="heart">♥</span>
+    <span class="heart">♡</span>
+    <span class="heart">♡</span>
+    <span class="heart">♥</span>
+</div>
+
+<div class="container">
+
+    <!-- PÁGINA 1 -->
+    <section class="page active" id="page1">
+
+        <div class="cat">🐈</div>
+
+        <h1>Acho que eu ouvi a sua pergunta...</h1>
+
+        <p>Você perguntou se eu estava com ciúmes...</p>
+
+        <div class="arrow">↓</div>
+
+        <p>Aqui está a...</p>
+
+        <button onclick="nextPage(2)">Resposta!</button>
+
+        <div class="decoration">♡Tem alguns estereggs, inclusive, são 3.♡</div>
+
+        <button class="hidden-paw paw-one"
+                onclick="findPaw(this, 1)"
+                aria-label="Patinha escondida">
+            🐾
+        </button>
+
+        <p class="paw-message" id="pawMessage">
+            Tem outras duas patinhas, quem sabe você ache algo...
+        </p>
+
+    </section>
+
+    <!-- PÁGINA 2 -->
+    <section class="page" id="page2">
+
+        <button class="cat-secret-trigger"
+                onclick="secretTap()"
+                aria-label="Gatinho secreto">
+            🐱
+        </button>
+
+        <h1>Então...</h1>
+
+        <p>
+            Eu tava com um pouco de ciúmes, mas nada de mais.
+            A música da nota (suspeito que você tenha descoberto pela nota)
+            era por outro motivo, não era por ciúmes...
+        </p>
+
+        <button onclick="nextPage(3)">Outro motivo...</button>
+
+        <div class="decoration">ฅ^•ﻌ•^ฅ</div>
+
+        <button class="hidden-paw paw-two"
+                onclick="findPaw(this, 2)"
+                aria-label="Patinha escondida">
+            🐾
+        </button>
+
+    </section>
+
+    <!-- PÁGINA 3 -->
+    <section class="page" id="page3">
+
+        <div class="cat">🐈‍⬛</div>
+
+        <h1>Bom...</h1>
+
+        <p>
+            Eu fiquei com medo de você falar que gostava de mim só para não me magoar... Eu sei, eu não deveria ter tirado essa conclusão de forma tão precipitada, afinal, uma semana antes você tinha falado que gostava de mim. Mas mesmo assim, eu fiquei nessa dúvida idiota.
+        </p>
+        <h5>Onde a música se encaixa? Então:</h5>
+        <p>   I don't know if you feel the same as I do (Mas não sei se você sente o mesmo que eu sinto) == Eu gosto de você, mas eu tava em dúvida se voce sentia o mesmo por mim.</p>
+
+        <button onclick="nextPage(4)">Eu deveria ter perguntado antes...</button>
+
+        <div class="decoration">♡Te amo♡</div>
+
+        <button class="hidden-paw paw-three"
+                onclick="findPaw(this, 3)"
+                aria-label="Patinha escondida">
+            🐾
+        </button>
+
+    </section>
+
+    <!-- PÁGINA 4 -->
+    <section class="page" id="page4">
+
+        <button class="paw-trigger"
+                onclick="nextPage(5)"
+                aria-label="Surpresa da patinha">
+            🐾
+        </button>
+
+        <h1>Bom...</h1>
+
+        <p>
+            Você ainda me ama? Eu deveria ter perguntado isso pra você antes, afinal apenas você sabe o que sente, mas daí no dia que eu ia perguntar você acabou perguntando se eu tava com ciúmes.
+        </p>
+        <p>Eu não vou mais usar músicas pra indiretas (ao menos que você queira...).♡</p>
+
+        <button onclick="openWhatsApp()">Responder</button>
+
+        <div class="decoration">Obrigado por chegar até aqui! ♡</div>
+
+    </section>
+
+    <!-- PÁGINA 5: PRIMEIRO EASTER EGG -->
+    <section class="page" id="page5">
+
+        <div class="secret-heart">♥</div>
+
+        <p>Uma pequena surpresa pra você. ♡</p>
+
+        <button onclick="nextPage(4)">Voltar</button>
+
+    </section>
+
+    <!-- PÁGINA 6: DATA SECRETA -->
+    <section class="page" id="page6">
+
+        <div class="cat">🐱</div>
+
+        <h1>Você encontrou!</h1>
+
+        <div class="secret-date">
+            23/10
+            <span>Dating anniversary</span>
+        </div>
+
+        <p>Algumas datas merecem um cantinho especial. ♡</p>
+
+        <button onclick="nextPage(2)">Voltar</button>
+
+    </section>
+
+    <!-- PÁGINA 7: SURPRESA FINAL -->
+    <section class="page" id="page7">
+
+        <h1>Uma última surpresa...</h1>
+
+        <div class="photo-card">
+
+            <img src="1000061138.jpg"
+                 alt="Ilustração de duas pessoas compartilhando uma pizza"
+                 onerror="showPhotoFallback(this)">
+
+            <div class="photo-fallback">
+                <span>♡</span>
+                A foto não carregou...
+            </div>
+
+            <div class="photo-overlay">
+                <h1>Nós?</h1>
+                <span>♡</span>
+            </div>
+
+        </div>
+
+        <p>Quem sabe? ♡</p>
+
+        <button onclick="nextPage(4)">Voltar</button>
+
+    </section>
+
+</div>
+
+<!-- PATINHA FINAL -->
+<button id="finalPaw"
+        class="final-paw-trigger"
+        onclick="nextPage(7)"
+        aria-label="Abrir surpresa final">
+    🐾
+</button>
+
+<script>
+
+/* TROCA DE PÁGINAS COM TRANSIÇÃO */
+
+let transitionTimer = null;
+
+function nextPage(number) {
+
+    const currentPage = document.querySelector('.page.active');
+    const next = document.getElementById('page' + number);
+
+    if (!next || currentPage === next) return;
+
+    if (transitionTimer) {
+        clearTimeout(transitionTimer);
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active', 'leaving');
+        });
+    }
+
+    if (currentPage) {
+        currentPage.classList.remove('active');
+        currentPage.classList.add('leaving');
+    }
+
+    updateFinalPaw();
+
+    transitionTimer = setTimeout(() => {
+
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active', 'leaving');
+        });
+
+        next.classList.add('active');
+
+        transitionTimer = null;
+        updateFinalPaw();
+
+    }, 250);
+}
+
+/* GATINHO: 5 CLIQUES */
+
+let secretClicks = 0;
+
+function secretTap() {
+
+    secretClicks++;
+
+    if (secretClicks >= 5) {
+        secretClicks = 0;
+        nextPage(6);
+    }
+}
+
+/* WHATSAPP */
+
+function openWhatsApp() {
+
+    const phone = '5515996436574';
+    const message = 'Responda sinceramente... Seja de forma positiva ou negativa 😁';
+
+    const url = 'https://wa.me/' + phone +
+        '?text=' + encodeURIComponent(message);
+
+    window.open(url, '_blank');
+}
+
+/* SISTEMA DAS TRÊS PATINHAS */
+
+let foundPaws = [];
+
+function findPaw(button, number) {
+
+    if (foundPaws.includes(number)) {
+        return;
+    }
+
+    foundPaws.push(number);
+
+    button.classList.add('found');
+    button.disabled = true;
+
+    if (number === 1) {
+
+        const message = document.getElementById('pawMessage');
+
+        message.classList.add('show');
+
+        setTimeout(() => {
+            message.classList.remove('show');
+        }, 3500);
+    }
+
+    if (foundPaws.length === 3) {
+        updateFinalPaw();
+    }
+}
+
+/* MOSTRAR A PATINHA FINAL */
+
+function updateFinalPaw() {
+
+    const finalPaw = document.getElementById('finalPaw');
+
+    const page4IsActive =
+        document.getElementById('page4').classList.contains('active');
+
+    if (foundPaws.length === 3 && page4IsActive) {
+        finalPaw.classList.add('show');
+    } else {
+        finalPaw.classList.remove('show');
+    }
+}
+
+/* ALTERNATIVA CASO A FOTO NÃO CARREGUE */
+
+function showPhotoFallback(image) {
+
+    image.style.display = 'none';
+
+    const fallback = image.parentElement.querySelector('.photo-fallback');
+
+    if (fallback) {
+        fallback.style.display = 'flex';
+    }
+}
+
+</script>
+
+</body>
+</html>
